@@ -104,7 +104,7 @@ Generates a unique Docker image tag based on the Jenkins build number.
 
 Example:
 
-penhass9/hello-world:v7
+penhass9/hello-world:v8
 
 
 ### 3. Docker Build
@@ -167,7 +167,7 @@ Deployment configuration:
 | Deployment | hello-world |
 | Replicas | 2 |
 | Container Port | 5000 |
-| Image | penhass9/hello-world:v7 |
+| Image | penhass9/hello-world:v8 |
 | Service Type | NodePort |
 | NodePort | 30082 |
 | Namespace | hello-world |
@@ -214,7 +214,7 @@ The project includes a reusable Helm Chart with separate configuration files for
 | Staging | 2 | 30084 | values-stage.yaml |
 | Production | 2 | 30085 | values-prod.yaml |
 
-All environments use the Docker image `penhass9/hello-world:v7`.
+All environments use the Docker image `penhass9/hello-world:v8`.
 
 ### Helm Validation
 
@@ -274,12 +274,12 @@ The final end-to-end pipeline execution completed successfully.
 | Argo CD Sync Status | Synced |
 | Argo CD Health Status | Healthy |
 | Kubernetes Pods | 2/2 Running |
-| Deployed Image | v7 |
+| Deployed Image | v8 |
 | Application HTTP Test | SUCCESS |
 
 ### Final Docker Image
 
-penhass9/hello-world:v7
+penhass9/hello-world:v8
 
 ## Security Considerations
 
