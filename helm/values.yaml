@@ -1,0 +1,20 @@
+replicaCount: 2
+
+image:
+  repository: penhass9/hello-world
+  pullPolicy: IfNotPresent
+  tag: "v5"
+
+service:
+  type: NodePort
+  port: 5000
+  targetPort: 5000
+  nodePort: 30083
+
+resources:
+  requests:
+    memory: "64Mi"
+    cpu: "100m"
+  limits:
+    memory: "128Mi"
+    cpu: "250m"

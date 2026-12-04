@@ -1,0 +1,11 @@
+replicaCount: 2
+
+image:
+  repository: penhass9/hello-world
+  tag: "v5"
+
+service:
+  type: NodePort
+  port: 5000
+  targetPort: 5000
+  nodePort: 30084
