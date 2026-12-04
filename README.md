@@ -313,3 +313,29 @@ Junior DevOps Engineer
 - GitHub: https://github.com/penhass9
 - Docker Hub: https://hub.docker.com/u/penhass9
 - LinkedIn: https://linkedin.com/in/peter-penhas-shulman-ba5804356
+
+## Project Screenshots
+
+### Jenkins CI/CD Pipeline
+![Jenkins Pipeline](docs/screenshots/jenkins-pipeline.png)
+
+### Argo CD – GitOps Application
+![Argo CD Application](docs/screenshots/argocd-application.png)
+
+### Kubernetes Resources
+![Kubernetes Resources](docs/screenshots/kubernetes-resources.png)
+
+### Trivy Security Scan
+![Trivy Security Scan](docs/screenshots/trivy-security-scan.png)
+
+### Docker Hub Repository
+![Docker Hub Image](docs/screenshots/dockerhub-image.png)
+
+### GitHub Repository Structure
+![GitHub Repository](docs/screenshots/github-repository.png)
+
+### Local Docker Images
+![Docker Images](docs/screenshots/docker-image-local.png)
+
+### Running Application
+![Application Browser](docs/screenshots/application-browser.png)
