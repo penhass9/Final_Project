@@ -74,8 +74,9 @@ It exposes an HTTP endpoint on port `5000`.
 
 Current application response:
 
-'''text
+```text
 Hello World - CI CD Deployment v6
+```
 
 
 ## Docker
@@ -115,8 +116,9 @@ Scans the Docker image for HIGH and CRITICAL vulnerabilities.
 
 The pipeline uses:
 
-'''bash
+```bash
 trivy image --ignore-unfixed --severity HIGH,CRITICAL --exit-code 1
+```
 
 
 The pipeline fails if the scan detects vulnerabilities matching the configured severity criteria.
@@ -174,22 +176,25 @@ Deployment configuration:
 
 ### Verify Deployment
 
-'''bash
+```bash
 kubectl get deployments -n hello-world
 kubectl get pods -n hello-world -o wide
 kubectl get services -n hello-world
+```
 
 
 ### Test Application
 
-'''bash
+```bash
 curl http://<NODE-IP>:30082
+```
 
 
 Expected response:
 
-'''text
+```text
 Hello World - CI CD Deployment v6
+```
 
 ## Helm – Multi-Environment Deployment
 
@@ -208,7 +213,7 @@ The project includes a reusable Helm Chart with separate configuration files for
 
 ### Environment Configuration
 
-| Environment | Replicas | NodePort | Configuration |
+| Environment | Replicas | Helm NodePort | Configuration |
 |---|---:|---:|---|
 | Development | 1 | 30083 | values-dev.yaml |
 | Staging | 2 | 30084 | values-stage.yaml |
@@ -220,45 +225,52 @@ All environments use the Docker image `penhass9/hello-world:v8`.
 
 Validate the Helm Chart:
 
-'''bash
+```bash
 helm lint helm
+```
 
 
 Render the Development configuration:
 
-'''bash
+```bash
 helm template hello-world-dev helm -n hello-world-dev -f helm/values-dev.yaml
+```
 
 
 Render the Staging configuration:
 
-'''bash
+```bash
 helm template hello-world-stage helm -n hello-world-stage -f helm/values-stage.yaml
+```
 
 
 Render the Production configuration:
 
-'''bash
+```bash
 helm template hello-world-prod helm -n hello-world-prod -f helm/values-prod.yaml
+```
 
 
 ### Helm Installation Examples
 
 Install the Development release:
 
-'''bash
+```bash
 helm install hello-world-dev helm -n hello-world-dev --create-namespace -f helm/values-dev.yaml
+```
 
 
 Upgrade an existing release:
 
-'''bash
+```bash
 helm upgrade hello-world-dev helm -n hello-world-dev -f helm/values-dev.yaml
+```
 
 
 The same commands can be adapted for Staging and Production by changing the release name, namespace, and values file.
 
 **Note:** The active Production deployment in this project is managed by Argo CD in the `hello-world` namespace. The Helm Production configuration is maintained and validated separately; it is not installed over the Argo CD-managed resources.
+
 ## Project Validation
 
 The final end-to-end pipeline execution completed successfully.
