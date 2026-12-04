@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: hello-world
-          image: penhass9/hello-world:v6
+          image: penhass9/hello-world:v7
 
           ports:
             - containerPort: 5000
