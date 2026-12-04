@@ -3,7 +3,7 @@ replicaCount: 2
 image:
   repository: penhass9/hello-world
   pullPolicy: IfNotPresent
-  tag: "v7"
+  tag: "v8"
 
 service:
   type: NodePort

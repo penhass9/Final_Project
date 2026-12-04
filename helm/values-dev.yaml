@@ -2,7 +2,7 @@ replicaCount: 1
 
 image:
   repository: penhass9/hello-world
-  tag: "v7"
+  tag: "v8"
 
 service:
   type: NodePort
