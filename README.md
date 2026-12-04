@@ -36,17 +36,28 @@ The deployment workflow:
 | Trivy | Container image security scanning |
 | Kubernetes (k3s) | Container orchestration |
 | Argo CD | GitOps continuous delivery |
+| Helm | Kubernetes package management and multi-environment deployment |
 | Python | Application programming language |
 | Flask | Web application framework |
 | YAML | Kubernetes configuration |
 
 ## Repository Structure
-
-text
 Final_Project/
 ├── app/
 │   ├── app.py
 │   └── requirements.txt
+├── helm/
+│   ├── templates/
+│   │   ├── deployment.yaml
+│   │   ├── service.yaml
+│   │   ├── _helpers.tpl
+│   │   └── tests/
+│   │       └── test-connection.yaml
+│   ├── Chart.yaml
+│   ├── values.yaml
+│   ├── values-dev.yaml
+│   ├── values-stage.yaml
+│   └── values-prod.yaml
 ├── k8s/
 │   ├── deployment.yaml
 │   └── service.yaml
@@ -54,7 +65,6 @@ Final_Project/
 ├── Jenkinsfile
 ├── .gitignore
 └── README.md
-
 
 ## Application
 
@@ -64,7 +74,7 @@ It exposes an HTTP endpoint on port `5000`.
 
 Current application response:
 
-text
+'''text
 Hello World - CI CD Deployment v5
 
 
@@ -94,7 +104,6 @@ Generates a unique Docker image tag based on the Jenkins build number.
 
 Example:
 
-text
 penhass9/hello-world:v5
 
 
@@ -106,7 +115,7 @@ Scans the Docker image for HIGH and CRITICAL vulnerabilities.
 
 The pipeline uses:
 
-bash
+'''bash
 trivy image --ignore-unfixed --severity HIGH,CRITICAL --exit-code 1
 
 
@@ -165,7 +174,7 @@ Deployment configuration:
 
 ### Verify Deployment
 
-bash
+'''bash
 kubectl get deployments -n hello-world
 kubectl get pods -n hello-world -o wide
 kubectl get services -n hello-world
@@ -173,16 +182,83 @@ kubectl get services -n hello-world
 
 ### Test Application
 
-bash
+'''bash
 curl http://<NODE-IP>:30082
 
 
 Expected response:
 
-text
+'''text
 Hello World - CI CD Deployment v5
 
+## Helm – Multi-Environment Deployment
 
+Helm is used to package and manage the Hello World application on Kubernetes.
+
+The project includes a reusable Helm Chart with separate configuration files for three environments: Development, Staging, and Production.
+
+### Helm Chart Structure
+
+- `Chart.yaml` – Chart metadata and application version.
+- `values.yaml` – Default deployment configuration.
+- `values-dev.yaml` – Development environment configuration.
+- `values-stage.yaml` – Staging environment configuration.
+- `values-prod.yaml` – Production environment configuration.
+- `templates/` – Kubernetes Deployment, Service, and connection test templates.
+
+### Environment Configuration
+
+| Environment | Replicas | NodePort | Configuration |
+|---|---:|---:|---|
+| Development | 1 | 30083 | values-dev.yaml |
+| Staging | 2 | 30084 | values-stage.yaml |
+| Production | 2 | 30085 | values-prod.yaml |
+
+All environments use the Docker image `penhass9/hello-world:v5`.
+
+### Helm Validation
+
+Validate the Helm Chart:
+
+'''bash
+helm lint helm
+
+
+Render the Development configuration:
+
+'''bash
+helm template hello-world-dev helm -n hello-world-dev -f helm/values-dev.yaml
+
+
+Render the Staging configuration:
+
+'''bash
+helm template hello-world-stage helm -n hello-world-stage -f helm/values-stage.yaml
+
+
+Render the Production configuration:
+
+'''bash
+helm template hello-world-prod helm -n hello-world-prod -f helm/values-prod.yaml
+
+
+### Helm Installation Examples
+
+Install the Development release:
+
+'''bash
+helm install hello-world-dev helm -n hello-world-dev --create-namespace -f helm/values-dev.yaml
+
+
+Upgrade an existing release:
+
+'''bash
+helm upgrade hello-world-dev helm -n hello-world-dev -f helm/values-dev.yaml
+
+
+The same commands can be adapted for Staging and Production by changing the release name, namespace, and values file.
+
+**Note:** The active Production deployment in this project is managed by Argo CD in the `hello-world` namespace. The Helm Production configuration is maintained and validated separately; it is not installed over the Argo CD-managed resources.
 ## Project Validation
 
 The final end-to-end pipeline execution completed successfully.
